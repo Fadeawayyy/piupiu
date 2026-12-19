@@ -1,0 +1,148 @@
+/* piupiu · look „stille“ · keine fremden schriften, keine skripte */
+:root {
+  --grund: #07080b;
+  --punkt: rgba(200, 210, 230, 0.07);
+  --text: #c9ccd3;
+  --leise: #7d828d;
+  --licht: #9fb7ad;
+  --linie: rgba(200, 210, 230, 0.09);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--grund);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(159, 183, 173, 0.08), transparent 70%),
+    radial-gradient(var(--punkt) 1px, transparent 1.2px);
+  background-size: 100% 100%, 22px 22px;
+  background-attachment: fixed, fixed;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  font-weight: 400;
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+}
+
+.rahmen {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.4rem 5rem;
+}
+
+header.kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4.5rem;
+}
+
+.marke {
+  color: var(--text);
+  text-decoration: none;
+  border: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+}
+.marke::before {
+  content: "";
+  display: inline-block;
+  width: 6px; height: 6px;
+  margin-right: 0.7em;
+  border-radius: 50%;
+  background: var(--licht);
+  box-shadow: 0 0 12px var(--licht);
+  vertical-align: 0.12em;
+}
+
+nav.sprache a {
+  color: var(--leise);
+  text-decoration: none;
+  border: 0;
+  padding: 0.4em 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  margin-left: 0.9em;
+}
+nav.sprache a:hover, nav.sprache a:focus { color: var(--licht); }
+
+/* sprachwahl ohne skript: deutsch ist da, englisch zeigt sich über #en */
+.sprachteil[id="en"] { display: none; }
+.sprachteil[id="en"]:target { display: block; }
+main:has(#en:target) .sprachteil[id="de"] { display: none; }
+.sprachteil { scroll-margin-top: 12rem; }
+
+h1 {
+  font-weight: 300;
+  font-size: 1.9rem;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  margin: 0 0 1.6rem;
+  color: #e3e5ea;
+}
+
+h2 {
+  font-weight: 400;
+  font-size: 0.82rem;
+  letter-spacing: 0.24em;
+  color: var(--licht);
+  margin: 3.2rem 0 0.9rem;
+}
+
+p, li { margin: 0 0 1rem; }
+ul { padding-left: 1.1rem; margin: 0 0 1rem; }
+li::marker { color: var(--leise); }
+
+.leise { color: var(--leise); font-size: 0.9rem; }
+
+a { color: var(--licht); text-decoration: none; border-bottom: 1px solid rgba(159, 183, 173, 0.3); }
+a:hover, a:focus { border-bottom-color: var(--licht); }
+
+.wege {
+  list-style: none;
+  padding: 0;
+  margin: 3rem 0 0;
+  border-top: 1px solid var(--linie);
+}
+.wege li {
+  margin: 0;
+  border-bottom: 1px solid var(--linie);
+}
+.wege a {
+  display: block;
+  padding: 1rem 0;
+  border: 0;
+  color: var(--text);
+}
+.wege a::after { content: "→"; float: right; color: var(--leise); }
+.wege a:hover, .wege a:focus { color: var(--licht); }
+
+dl { margin: 0; }
+dt { color: #e3e5ea; margin-top: 1.6rem; }
+dd { margin: 0.3rem 0 0; color: var(--text); }
+
+.adresse { white-space: pre-line; }
+
+footer.fuss {
+  margin-top: 5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--linie);
+  font-size: 0.82rem;
+  color: var(--leise);
+  letter-spacing: 0.06em;
+}
+footer.fuss a { color: var(--leise); border: 0; margin-right: 1.1em; }
+footer.fuss a:hover, footer.fuss a:focus { color: var(--licht); }
+
+@media (max-width: 420px) {
+  body { font-size: 16px; }
+  .rahmen { padding-top: 2.4rem; }
+  header.kopf { margin-bottom: 3.2rem; }
+  h1 { font-size: 1.6rem; }
+}
